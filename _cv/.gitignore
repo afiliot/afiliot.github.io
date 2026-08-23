@@ -1,0 +1,11 @@
+# latexmk build directory; the published PDF lives in ../assets/pdfs/
+.build/
+
+# Strays from an editor that compiled in-place instead of into .build/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.xdv

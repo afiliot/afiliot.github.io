@@ -1,0 +1,27 @@
+{
+  // LaTeX Workshop's stock recipe runs `latexmk -pdf`, which forces pdflatex.
+  // _cv/cv.tex needs XeLaTeX (fontspec), so build through the Makefile instead:
+  // it selects the engine, writes to _cv/.build/, downsamples the shared
+  // headshot so the PDF stays ~100 kB, and copies the result to
+  // assets/pdfs/cv.pdf where the site serves it from.
+  "latex-workshop.latex.tools": [
+    {
+      "name": "make",
+      "command": "make",
+      "args": [],
+      "env": {}
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "make (xelatex)",
+      "tools": ["make"]
+    }
+  ],
+
+  // Where the recipe leaves cv.pdf, so the built-in viewer and SyncTeX find it.
+  "latex-workshop.latex.outDir": "%DIR%/.build",
+
+  // The Makefile owns cleanup (`make clean`); leave .build alone otherwise.
+  "latex-workshop.latex.autoClean.run": "never"
+}

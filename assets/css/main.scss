@@ -1,0 +1,87 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+search: false
+---
+
+@charset "utf-8";
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
+@import "minimal-mistakes"; // main partials
+
+/* ==========================================================================
+   Site overrides
+   ========================================================================== */
+
+/* Larger, softly rounded author avatar (theme default: 110px / 50%) */
+.author__avatar img {
+  max-width: 187.5px;
+  border-radius: 30%;
+}
+
+/* The CV page (/cv/) embeds the PDF built from _cv/cv.tex */
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-bottom: 1.5em;
+
+  .btn {
+    margin-bottom: 0; /* the theme's default bottom margin fights the gap */
+  }
+}
+
+.cv-embed {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.414; /* A4 */
+  min-height: 30em;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  background-color: $background-color;
+}
+
+.cv-embed__fallback {
+  padding: 2em;
+  text-align: center;
+}
+
+/* /cv/ drops the whole footer band — both the "Follow:" links (redundant, the
+   CV lists its own contacts) and the copyright line. The theme renders the
+   footer through `include_cached`, so it is one shared fragment across pages
+   and can only be dropped per page here. Hiding the container rather than its
+   two children also removes the band's background and margins. */
+.cv-page .page__footer {
+  display: none;
+}
+
+/* Small muted footnote: PDF provenance on /cv/, ORCID on /publications/ */
+.cv-source,
+.review-source {
+  margin-top: 1em;
+  font-size: $type-size-6;
+  color: $muted-text-color;
+
+  .ai {
+    margin-right: 0.2em; /* the ORCID glyph sits flush against its label */
+  }
+}
+
+/* Publication list (see _layouts/bibliography.html) */
+.bib-note {
+  display: block;
+  font-size: $type-size-6;
+  color: $muted-text-color;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0.5em 0 1.5em;
+
+  .btn {
+    margin-bottom: 0; /* the theme's default bottom margin fights the gap */
+    padding: 0.3em 0.7em;
+    font-size: $type-size-7;
+  }
+}

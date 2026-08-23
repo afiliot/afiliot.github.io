@@ -1,0 +1,26 @@
+<!-- start custom head snippets -->
+
+<!--
+  Favicons. favicon.svg is the source of truth and what modern browsers use;
+  the PNGs are fallbacks for older ones and for the iOS home screen. Regenerate
+  the rasters from the SVG after editing it (macOS, no extra tooling needed):
+
+    qlmanage -t -s 512 -o /tmp assets/images/favicon.svg
+    sips -Z 32  /tmp/favicon.svg.png --out assets/images/favicon-32x32.png
+    sips -Z 16  /tmp/favicon.svg.png --out assets/images/favicon-16x16.png
+-->
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32x32.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon-16x16.png' | relative_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+<meta name="theme-color" content="#252a34">
+
+<!--
+  Academicons (self-hosted, v1.9.4) for the academic profile icons in
+  _includes/author-profile-custom-links.html. Font Awesome is already loaded by
+  the theme's head.html, so it must not be added again here.
+  https://jpswalsh.github.io/academicons/
+-->
+<link rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url }}">
+
+<!-- end custom head snippets -->

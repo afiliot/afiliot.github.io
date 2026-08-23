@@ -1,0 +1,234 @@
+\documentclass[a4paper]{deedy-resume}
+\usepackage{graphicx}
+% The headshot is shared with the website. `make` writes a downsampled copy
+% into .build/ first, which wins here; a bare `xelatex cv.tex` still finds the
+% full-resolution original.
+\graphicspath{{.build/}{../assets/images/}}
+\usepackage{tabularx} 
+\usepackage{ragged2e}
+\usepackage{fontawesome5} % v5 resolves its OTF through kpathsea; v4 does not
+\usepackage[protrusion=true]{microtype} % Character protrusion, which the narrow justified column needs
+\geometry{vmargin=0.6cm} % A touch tighter than the class default, to hold one page
+\usepackage{eso-pic} % Paints the white page background below
+\setlength{\parindent}{0pt} % No first-line indent; it reads badly in narrow columns
+\setlength{\JustifyingParindent}{0pt} % ragged2e's \justifying restores its own saved indent
+
+\cvmetadata{Alexandre Filiot}{Alexandre Filiot -- CV}
+
+% Tighter than the class default (8pt): the page is dense enough to need it.
+\renewcommand{\sectionspace}{\vspace{2pt}}
+
+\renewcommand\tabularxcolumn[1]{ >{\centering\arraybackslash}m{#1}}
+
+% #1 surname, #2 forename, #3 contact block. The class ships a five-argument
+% version whose first two slots this layout never used.
+\renewcommand{\namesection}[3]{%
+\begin{tabularx}{\linewidth}{cX} % Center the name
+% The photo is nudged right so its left edge clears the start of the rule
+% below (x=49.5pt); the matching negative skip keeps the column width.
+\hspace{10pt}\raisebox{-0.7\height}[-10pt][-10pt]{\includegraphics[width=2.4cm]{bio_photo.jpeg}}\hspace{-10pt} & \fontsize{33pt}{46pt} % Font size
+\latohairline\selectfont #2 % First name font
+\latolight\selectfont #1 % Last name font
+ \\[5pt] % Whitespace between the name and contact information
+ &\parbox{\linewidth}{\color{headings}% Use the headings color
+\ralewaymedium\fontsize{11pt}{14pt}\selectfont\centering #3}\smallskip
+\end{tabularx}\\ % Contact information font
+\noindent\makebox[1.03\linewidth]{\color{headings}\rule{0.91\paperwidth}{0.4pt}} 
+% Horizontal rule
+\vspace{-0.72cm}
+}
+
+\begin{document}
+
+% LaTeX leaves the page unpainted, so viewers that composite onto a dark canvas
+% (VS Code's PDF preview with a dark theme) render dark text on black. \pagecolor
+% is optimised away for white, so paint the rectangle explicitly. White is not
+% inked when printing.
+\AddToShipoutPictureBG{\AtPageLowerLeft{\textcolor{white}{\rule{\paperwidth}{\paperheight}}}}
+
+%----------------------------------------------------------------------------------------
+%	TITLE SECTION
+%----------------------------------------------------------------------------------------
+
+
+
+\namesection{Filiot}{Alexandre}{ \vspace{0.25cm}
+ { French nationality | Lille (France)} | \href{mailto:afiliot46@gmail.com}{ \faEnvelopeSquare  \, \bf afiliot46@gmail.com} \\  \href{https://afiliot.github.io/}{\bf \faGlobe \, Website} 
+   | \href{https://scholar.google.com/citations?user=mo9BAfAAAAAJ&hl=fr&authuser=1}{\bf \faBook \,Scholar}   | \href{https://github.com/afiliot}{ \faGithub  \, \bf github.com/afiliot} | \href{https://www.linkedin.com/in/afiliot}{ \faLinkedin  \, \bf linkedin.com/in/afiliot} \vspace{0.3cm}
+  
+%\fontsize{18pt}{38pt} % Font size
+%\latolight 
+} 
+
+
+%----------------------------------------------------------------------------------------
+%	LEFT COLUMN
+%----------------------------------------------------------------------------------------
+
+\begin{minipage}[t]{0.4\linewidth} % Left column: now carries publications, presentations and open source
+
+
+%------------------------------------------------
+
+\section{In brief}
+\noindent \justifying{I build \textbf{foundation models} for pathology: \textbf{Phikon}, \textbf{Phikon-v2} and \textbf{H0-mini} at Owkin, \textbf{Phaet} \& \mbox{\textbf{Mascaret}} at Waiv --- openly released and used as reference feature extractors across the field. Research lead on foundation models, core contributor on our \textbf{diagnostic products}, lead scientist on \textbf{pharma collaborations}.}
+
+\sectionspace
+
+
+%------------------------------------------------
+
+%------------------------------------------------
+% Selected publications
+%------------------------------------------------
+
+\sectionspace
+\section{Publications}
+\vspace{0.25cm}
+\location{639 citations • H-index 10 • 21M+ model downloads (August 2026)}
+\vspace{0.1cm}
+
+{\raggedright \noindent \textbf{\href{https://huggingface.co/wearewaiv/phaet}{Phaet} \& \href{https://huggingface.co/wearewaiv/mascaret}{Mascaret}} — \href{https://arxiv.org/abs/2607.22861}{Robustifying pathology foundation models via fine-tuning} \par}
+\location{arXiv 2026 • First author}
+\vspace{0.15cm}
+
+{\raggedright \noindent \textbf{\href{https://huggingface.co/bioptimus/H0-mini}{H0-mini}} — \href{https://arxiv.org/abs/2501.16239}{Distilling foundation models for digital pathology} \par}
+\location{MICCAI 2025 • First author • 55+ citations}
+\vspace{0.15cm}
+
+{\raggedright \noindent \textbf{\href{https://huggingface.co/owkin/phikon-v2}{Phikon-v2}} — \href{https://arxiv.org/abs/2409.09173}{A large and public feature extractor for biomarker prediction} \par}
+\location{arXiv 2024 • First author • 160+ citations}
+\vspace{0.15cm}
+
+{\raggedright \noindent \textbf{\href{https://huggingface.co/owkin/phikon}{Phikon}} — \href{https://doi.org/10.1101/2023.07.21.23292757}{Scaling self-supervised learning with masked image modeling} \par}
+\location{medRxiv 2023 • First author • 280+ citations}
+\vspace{0.15cm}
+
+{\raggedright \noindent Co-author on two \textbf{Nature Communications} papers (2025) • \href{https://afiliot.github.io/publications}{Full list online} \par}
+\vspace{0.2cm}
+
+\sectionspace
+
+%------------------------------------------------
+% Selected presentations
+%------------------------------------------------
+
+\section{Selected presentations}
+\vspace{0.25cm}
+
+{\raggedright \noindent \textbf{ECDP 2026} — Tumor-agnostic IHC cell detection \par}
+\vspace{0.12cm}
+{\raggedright \noindent \textbf{USCAP 2026} — MSI detection across gastric, endometrial and biliary cancers \par}
+\vspace{0.12cm}
+{\raggedright \noindent \textbf{ESMO AI \& Digital Oncology 2025} — Lightweight IHC foundation model (33P); cell-level HER2 quantification (8P) \par}
+\vspace{0.12cm}
+{\raggedright \noindent \textbf{MICCAI 2025} — Foundation model distillation \par}
+\vspace{0.25cm}
+
+\sectionspace
+
+%------------------------------------------------
+% Open source
+%------------------------------------------------
+
+\section{Open source}
+\vspace{0.25cm}
+
+{\raggedright \noindent \textbf{\href{https://wearewaiv.github.io/histoboard/}{Histoboard}} — Community dashboard unifying 12 benchmarks, 48 pathology FMs and 400+ tasks \par}
+\location{Creator and maintainer • 2026}
+\vspace{0.15cm}
+
+{\raggedright \noindent \textbf{\href{https://github.com/owkin/HistoSSLscaling}{HistoSSLscaling}} — Phikon reference implementation \par}
+\location{170+ GitHub stars}
+\vspace{0.15cm}
+
+{\raggedright \noindent \textbf{\href{https://github.com/owkin/plism-benchmark}{Plismbench}} — Robustness benchmark for pathology foundation models \par}
+\location{MICCAI 2025 • 20+ GitHub stars}
+\vspace{0.2cm}
+
+\sectionspace
+
+\end{minipage} % The end of the left column
+\hfill
+%
+%----------------------------------------------------------------------------------------
+%	RIGHT COLUMN
+%----------------------------------------------------------------------------------------
+%
+\begin{minipage}[t]{0.53\textwidth} % Right column: education and work experience
+
+%------------------------------------------------
+% Experience
+%------------------------------------------------
+
+\section{Education}
+\runsubsection{\'Ecole Normale Sup\'erieure Paris-Saclay}
+\location{2018-2019 | MSc | Mathematics, Vision, Learning}
+\vspace{0.25cm}
+%------------------------------------------------
+
+\runsubsection{ENSAE Paris} 
+
+\location{2017-2019 | Grande École | Statistics and Machine Learning}
+%Top french engineering school in Statistics, Econometrics and applied Mathematics | Cum. GPA : 3.95/4.0 (top 10\%) | Grade A. \\
+
+
+\sectionspace
+
+\vspace{0.3cm}
+\section{Work Experience}
+\vspace{0.3cm}
+
+\runsubsection{\href{https://waiv.com/}{Waiv (ex-Owkin Dx)}}
+\descript{| Senior ML Scientist }
+\location{March 2026 - now | Paris (France)}
+%\vspace{\topsep}
+{\justifying
+\textbf{Research lead on foundation models.} I released \href{https://huggingface.co/wearewaiv/phaet}{Phaet} and \href{https://huggingface.co/wearewaiv/mascaret}{Mascaret}, \href{https://arxiv.org/abs/2607.22861}{robustified} models that gain +23\% robustness and +43\% across combined benchmarks over ten architectures without trading away downstream performance (Mascaret now ranks 1\textsuperscript{st} on PathoROB among public models) and built \href{https://wearewaiv.github.io/histoboard/}{Histoboard}, the dashboard the community uses to compare them. \par}
+\vspace{0.12cm}
+{\justifying
+\textbf{Computer vision expert.} Beyond model research, I am core contributor on our diagnostic products (\href{https://waiv.com/precision-testing/rlapsrisk}{RlapsRisk BC}, \href{https://waiv.com/precision-testing/msintuit-suite}{MSIntuit Suite}), from development through international clinical validation, and lead scientist on pharma partnerships around IHC, work spanning most of computational pathology, from multiple instance learning to cell and tissue segmentation.
+
+\vspace{0.12cm}
+\textbf{Scientific leadership.} I regularly present our research at international conferences (USCAP, ECDP, ESMO AI \& Digital Oncology, MICCAI) and peer-reviewed journals. I also supervise research internships and mentor junior scientists. I keep track of the field (research and industry) and advise on strategic decisions.
+
+\par}
+
+\vspace{0.25cm}
+
+\runsubsection{\href{https://www.owkin.com}{OWKIN}}
+\descript{| Senior ML Scientist }
+\location{September 2022 - March 2026 | Paris (France)}
+%\vspace{\topsep}
+\noindent {\justifying \textbf{Computer vision, self-supervised learning, deep learning} \par}
+{\justifying
+Built \href{https://huggingface.co/owkin/phikon}{Phikon}, one of the first foundation model for pathology;   then \href{https://huggingface.co/owkin/phikon-v2}{Phikon-v2} (ViT-L, 450M images). Further published and released \href{https://arxiv.org/abs/2501.16239}{H0-mini} (MICCAI 2025), with state-of-the-art robustness-performance trade-off • Co-development and validation of AI-guided diagnostics (\href{https://waiv.com/precision-testing/rlapsrisk}{RlapsRisk BC} and \href{https://waiv.com/precision-testing/msintuit-suite}{MSIntuit Suite}) • Biomarker discovery for pharma \par}
+
+\vspace{0.25cm}
+
+\runsubsection{INSERM \& INRIA}
+\descript{| Data scientist }
+\location{December 2021 - August 2022 | Lille (France)}
+{\justifying \textbf{Computer vision and deep learning}
+
+Digital pathology and immunofluorescence imaging • \href{https://pubmed.ncbi.nlm.nih.gov/35844491/}{Multi-omics} integration • Technical supervision \par}
+
+\vspace{0.25cm}
+
+\runsubsection{Lille University Hospital}
+\descript{| Data scientist }
+\location{November 2019 - December 2021 | Lille (France)}
+{\justifying \textbf{Computer vision and biostatistics}
+
+Computational pathology • Statistical design of medical research studies (clustering, survival analysis, time series) • \href{https://www.cnil.fr/fr/bac-sable-donnees-personnelles-la-cnil-accompagne-12-projets-dans-le-domaine-de-la-sante-numerique}{Federated learning} \par}
+
+
+\vspace{0.25cm}
+
+
+\sectionspace
+\vspace{0.2cm}
+%------------------------------------------------
+
+\end{minipage} % The end of the right column
+\end{document}

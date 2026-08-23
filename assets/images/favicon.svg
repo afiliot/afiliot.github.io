@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Alexandre Filiot">
+  <title>Alexandre Filiot</title>
+  <!--
+    A 2x2 grid of tiles: the patches a whole-slide image is cut into before a
+    foundation model embeds them, with one patch picked out in the site's
+    accent teal. Colours match the Minimal Mistakes "dark" skin
+    ($background-color #252a34, $primary-color #00adb5) so the badge sits with
+    the rest of the site. Deliberately four large shapes, which still read at
+    16 px in a tab strip.
+  -->
+  <rect width="64" height="64" rx="14" fill="#252a34"/>
+  <g>
+    <rect x="12" y="12" width="18" height="18" rx="3.5" fill="#00adb5"/>
+    <rect x="34" y="12" width="18" height="18" rx="3.5" fill="#5b6472"/>
+    <rect x="12" y="34" width="18" height="18" rx="3.5" fill="#5b6472"/>
+    <rect x="34" y="34" width="18" height="18" rx="3.5" fill="#8b94a3"/>
+  </g>
+</svg>

@@ -1,0 +1,128 @@
+---
+---
+
+{{ reference | replace_first: 'Filiot, A.', '<b>Filiot, A.</b>'}}
+
+{%- comment -%}
+  APA renders neither `note` nor `howpublished` for journal articles, so
+  conference abstracts published in a journal supplement would otherwise lose
+  the name of the meeting they were presented at. Surface it explicitly.
+{%- endcomment -%}
+{% if entry.note %}<span class="bib-note">{{ entry.note }}</span>{% endif %}
+
+{%- comment -%}
+  Slides and posters can either be committed to /assets/pdfs as
+  <entry-key>_slides.pdf / <entry-key>_poster.pdf, or pointed at an external
+  page with a `slides = {...}` / `poster = {...}` field in the BibTeX entry.
+{%- endcomment -%}
+
+{% assign slides_exists = false %}
+{% capture path_to_slides %}/assets/pdfs/{{ entry.key }}_slides.pdf{% endcapture %}
+{% for static_file in site.static_files %}
+    {% if static_file.path contains path_to_slides %}
+        {% assign slides_exists = true %}
+        {% break %}
+    {% endif %}
+{% endfor %}
+
+{% assign poster_exists = false %}
+{% capture path_to_poster %}/assets/pdfs/{{ entry.key }}_poster.pdf{% endcapture %}
+{% for static_file in site.static_files %}
+    {% if static_file.path contains path_to_poster %}
+        {% assign poster_exists = true %}
+        {% break %}
+    {% endif %}
+{% endfor %}
+
+{%- comment -%}
+  Preprints often carry the same arXiv link in both `url` and `arxivid`; in that
+  case only the arXiv button is shown, so the same target is not offered twice.
+{%- endcomment -%}
+
+{% assign url_is_arxiv = false %}
+{% if entry.arxivid and entry.url contains 'arxiv.org' %}
+    {% assign url_is_arxiv = true %}
+{% endif %}
+
+<div class="btn-group">
+    {% if entry.url and url_is_arxiv == false %}
+        <a class="btn" href="{{ entry.url }}">
+            <i class="fa fa-newspaper"></i>
+            <span>paper</span>
+        </a>
+    {% endif %}
+
+    {% if entry.arxivid %}
+        <a class="btn" href="https://arxiv.org/abs/{{ entry.arxivid }}">
+            <i class="ai ai-arxiv"></i>
+            <span>arXiv</span>
+        </a>
+    {% endif %}
+
+    {% if entry.doi and entry.url == nil %}
+        <a class="btn" href="https://doi.org/{{ entry.doi }}">
+            <i class="ai ai-doi"></i>
+            <span>doi</span>
+        </a>
+    {% endif %}
+
+    {% if entry.code %}
+        <a class="btn" href="{{ entry.code }}">
+            <i class="fab fa-fw fa-github"></i>
+            <span>code</span>
+        </a>
+    {% endif %}
+
+    {% if entry.model %}
+        <a class="btn" href="{{ entry.model }}">
+            <i class="fa fa-cube"></i>
+            <span>model</span>
+        </a>
+    {% endif %}
+
+    {% if entry.demo %}
+        <a class="btn" href="{{ entry.demo }}">
+            <i class="fa fa-chart-bar"></i>
+            <span>demo</span>
+        </a>
+    {% endif %}
+
+    {% if entry.blog %}
+        <a class="btn" href="{{ entry.blog }}">
+            <i class="fa fa-pen-nib"></i>
+            <span>blog post</span>
+        </a>
+    {% endif %}
+
+    {% if entry.video %}
+        <a class="btn" href="{{ entry.video }}">
+            <i class="fa fa-tv"></i>
+            <span>video</span>
+        </a>
+    {% endif %}
+
+    {% if entry.slides %}
+        <a class="btn" href="{{ entry.slides }}">
+            <i class="fa fa-image"></i>
+            <span>slides</span>
+        </a>
+    {% elsif slides_exists %}
+        <a class="btn" href="{{ path_to_slides }}">
+            <i class="fa fa-image"></i>
+            <span>slides</span>
+        </a>
+    {% endif %}
+
+    {% if entry.poster %}
+        <a class="btn" href="{{ entry.poster }}">
+            <i class="fa fa-map"></i>
+            <span>poster</span>
+        </a>
+    {% elsif poster_exists %}
+        <a class="btn" href="{{ path_to_poster }}">
+            <i class="fa fa-map"></i>
+            <span>poster</span>
+        </a>
+    {% endif %}
+
+</div>
