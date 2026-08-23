@@ -1,16 +1,22 @@
+
+
 <!doctype html>
 <!--
-  Minimal Mistakes Jekyll Theme 4.22.0 by Michael Rose
-  Copyright 2013-2020 Michael Rose - mademistakes.com | @mmistakes
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
   Free for personal and commercial use under the MIT license
   https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
 -->
-<html lang="en" class="no-js">
+
+<html lang="en-US" class="no-js" dir="ltr">
   <head>
-    <meta charset="utf-8">
+    
+<meta charset="utf-8">
+
 
 <!-- begin _includes/seo.html --><title>CV | Alexandre Filiot</title>
-<meta name="description" content="Description">
+<meta name="description" content="Alexandre Filiot — foundation models for computational pathology at Waiv (ex-Owkin Dx). Creator of Phikon, Phikon-v2, H0-mini, Phaet and Mascaret.">
 
 
   <meta name="author" content="Alexandre Filiot">
@@ -24,7 +30,9 @@
 <meta property="og:url" content="https://afiliot.github.io/cv/">
 
 
-  <meta property="og:description" content="Description">
+  <meta property="og:description" content="Alexandre Filiot — foundation models for computational pathology at Waiv (ex-Owkin Dx). Creator of Phikon, Phikon-v2, H0-mini, Phaet and Mascaret.">
+
+
 
 
 
@@ -46,16 +54,7 @@
 
 
 
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    
-      "@type": "Person",
-      "name": "Alexandre Filiot",
-      "url": "https://afiliot.github.io/"
-    
-  }
-</script>
+
 
 
 
@@ -66,52 +65,52 @@
 <!-- end _includes/seo.html -->
 
 
-
-
-<!-- https://t.co/dKP3o1e -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
 </script>
 
 <!-- For all browsers -->
 <link rel="stylesheet" href="/assets/css/main.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
 
-<!--[if IE]>
-  <style>
-    /* old IE unsupported flexbox fixes */
-    .greedy-nav .site-title {
-      padding-right: 3em;
-    }
-    .greedy-nav button {
-      position: absolute;
-      top: 0;
-      right: 0;
-      height: 100%;
-    }
-  </style>
-<![endif]-->
 
 
     <!-- start custom head snippets -->
 
-<!-- insert favicons. use https://realfavicongenerator.net/ -->
+<!--
+  Favicons. favicon.svg is the source of truth and what modern browsers use;
+  the PNGs are fallbacks for older ones and for the iOS home screen. Regenerate
+  the rasters from the SVG after editing it (macOS, no extra tooling needed):
 
-<!-- Insert academicons https://www.janknappe.com/blog/Integrating-Academicons-with-Fontawesome-in-the-Millennial-Jekyll-template/ -->
-<link rel="stylesheet" href="/assets/css/academicons.min.css"/>
+    qlmanage -t -s 512 -o /tmp assets/images/favicon.svg
+    sips -Z 32  /tmp/favicon.svg.png --out assets/images/favicon-32x32.png
+    sips -Z 16  /tmp/favicon.svg.png --out assets/images/favicon-16x16.png
+-->
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<meta name="theme-color" content="#252a34">
 
-<!-- https://fontawesome.com/how-to-use/on-the-web/setup/getting-started?using=web-fonts-with-css -->
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.4.2/css/all.css" integrity="sha384-/rXc/GQVaYpyDdyxK+ecHPVYJSN9bmVFBvjA/9eOB+pb3F2w2N6fc5qB9Ew5yIns" crossorigin="anonymous">
+<!--
+  Academicons (self-hosted, v1.9.4) for the academic profile icons in
+  _includes/author-profile-custom-links.html. Font Awesome is already loaded by
+  the theme's head.html, so it must not be added again here.
+  https://jpswalsh.github.io/academicons/
+-->
+<link rel="stylesheet" href="/assets/css/academicons.min.css">
 
 <!-- end custom head snippets -->
 
   </head>
 
-  <body class="layout--single">
-    <nav class="skip-links">
-  <h2 class="screen-reader-text">Skip links</h2>
+  <body class="layout--single wide cv-page">
+    
+<nav class="skip-links" aria-label="Skip links">
   <ul>
     <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
     <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
@@ -119,29 +118,36 @@
   </ul>
 </nav>
 
-    <!--[if lt IE 9]>
-<div class="notice--danger align-center" style="margin: 0;">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience.</div>
-<![endif]-->
-
     
+
 
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
         
         <a class="site-title" href="/">
           Alexandre Filiot
           <span class="site-subtitle">Home</span>
         </a>
         <ul class="visible-links"><li class="masthead__menu-item">
-              <a href="/about/">About</a>
+              <a
+                href="/about/"
+                
+                
+              >About</a>
             </li><li class="masthead__menu-item">
-              <a href="/publications/">Publications</a>
+              <a
+                href="/publications/"
+                
+                
+              >Publications</a>
             </li><li class="masthead__menu-item">
-              <a href="/teaching/">Teaching</a>
-            </li><li class="masthead__menu-item">
-              <a href="/cv/">CV</a>
+              <a
+                href="/cv/"
+                
+                
+              >CV</a>
             </li></ul>
         
         <button class="greedy-nav__toggle hidden" type="button">
@@ -160,29 +166,35 @@
 
 
 
+
+
+
+
 <div id="main" role="main">
   
+
   <div class="sidebar sticky">
   
 
 
-<div itemscope itemtype="https://schema.org/Person">
+
+<div itemscope itemtype="https://schema.org/Person" class="h-card">
 
   
     <div class="author__avatar">
-      
-        <img src="/assets/images/bio_photo.jpeg" alt="Alexandre Filiot" itemprop="image">
-      
+      <a href="https://afiliot.github.io/">
+        <img src="/assets/images/bio_photo.jpeg" alt="Alexandre Filiot" itemprop="image" class="u-photo">
+      </a>
     </div>
   
 
   <div class="author__content">
+    <h3 class="author__name p-name" itemprop="name">
+      <a class="u-url" rel="me" href="https://afiliot.github.io/" itemprop="url">Alexandre Filiot</a>
+    </h3>
     
-      <h3 class="author__name" itemprop="name">Alexandre Filiot</h3>
-    
-    
-      <div class="author__bio" itemprop="description">
-        <p>Computer vision @ Owkin</p>
+      <div class="author__bio p-note" itemprop="description">
+        <p>Foundation models for pathology @ Waiv</p>
 
       </div>
     
@@ -193,22 +205,26 @@
     <ul class="author__urls social-icons">
       
         <li itemprop="homeLocation" itemscope itemtype="https://schema.org/Place">
-          <i class="fas fa-fw fa-map-marker-alt" aria-hidden="true"></i> <span itemprop="name">Lille, France</span>
+          <i class="fas fa-fw fa-location-dot" aria-hidden="true"></i> <span itemprop="name" class="p-locality">Lille, France</span>
         </li>
       
 
       
         
           
-            <li><a href="https://www.linkedin.com/in/afiliot/" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i><span class="label">LinkedIn</span></a></li>
+            <li><a href="https://www.linkedin.com/in/afiliot/" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i><span class="label">LinkedIn</span></a></li>
           
         
           
-            <li><a href="https://github.com/afiliot" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i><span class="label">GitHub</span></a></li>
+            <li><a href="https://orcid.org/0000-0001-7860-2245" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fab fa-fw fa-orcid" aria-hidden="true"></i><span class="label">ORCID</span></a></li>
           
         
           
-            <li><a href="https://scholar.google.com/citations?user=mo9BAfAAAAAJ&hl=fr&authuser=1" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-google" aria-hidden="true"></i><span class="label">Google Scholar</span></a></li>
+            <li><a href="https://github.com/afiliot" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fab fa-fw fa-github" aria-hidden="true"></i><span class="label">GitHub</span></a></li>
+          
+        
+          
+            <li><a href="https://scholar.google.com/citations?user=mo9BAfAAAAAJ&hl=fr&authuser=1" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fab fa-fw fa-google" aria-hidden="true"></i><span class="label">Google Scholar</span></a></li>
           
         
       
@@ -414,11 +430,12 @@
 </div>
 
   
+  
   </div>
 
 
 
-  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
     <meta itemprop="headline" content="CV">
     
     
@@ -427,73 +444,35 @@
     <div class="page__inner-wrap">
       
         <header>
-          <h1 id="page-title" class="page__title" itemprop="headline">CV
-</h1>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://afiliot.github.io/cv/" itemprop="url">CV
+</a>
+          </h1>
           
+
 
 
         </header>
       
 
-      <section class="page__content" itemprop="text">
+      <section class="page__content e-content" itemprop="text">
         
-          <aside class="sidebar__right sticky">
-            <nav class="toc">
-              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Curriculum Vitae</h4></header>
-              <ul class="toc__menu"><li><a href="#work-experience">Work experience</a><ul><li><a href="#senior-data-scientist-owkin-sep-2022---now">Senior data scientist @OWKIN, Sep. 2022 - now</a></li><li><a href="#data-scientist-nov-2019-aug-2022---lille-university-hospital--inserm--inria">Data scientist, Nov. 2019, Aug. 2022 - Lille University Hospital | INSERM | INRIA</a><ul><li><a href="#data-scientist-endomic-dec-2021---aug-2022">Data scientist @ENDOMIC, Dec. 2021 - Aug. 2022</a></li><li><a href="#data-scientist-include-nov-2019---nov-2021">Data scientist @INCLUDE, Nov. 2019 - Nov. 2021</a></li><li><a href="#research-intern-guerbet-jun-2019---nov-2019">Research intern @Guerbet, Jun. 2019 - Nov. 2019</a></li><li><a href="#data-scientist-intern-banque-de-france-jun-2018---sep-2018">Data scientist intern @Banque de France, Jun. 2018 - Sep. 2018</a></li></ul></li></ul></li><li><a href="#education">Education</a></li></ul>
+        <p class="cv-actions">
+  <a class="btn btn--primary" href="/assets/pdfs/cv.pdf" download="Alexandre-Filiot-CV.pdf">Download PDF</a>
+  <a class="btn btn--inverse" href="/assets/pdfs/cv.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+</p>
 
-            </nav>
-          </aside>
-        
-        <p>My CV is available <a href="/assets/pdfs/resume_FILIOT.pdf">here</a>.</p>
+<object class="cv-embed" data="/assets/pdfs/cv.pdf#view=FitH" type="application/pdf" aria-label="Curriculum vitae of Alexandre Filiot">
+  <p class="cv-embed__fallback">
+    This browser will not display PDFs inline.
+    <a href="/assets/pdfs/cv.pdf">Download the CV</a> instead.
+  </p>
+</object>
 
-<h2 id="work-experience">Work experience</h2>
-
-<h3 id="senior-data-scientist-owkin-sep-2022---now">Senior data scientist @OWKIN, Sep. 2022 - now</h3>
-
-<p>I am part of the Medical Imaging group which focuses on the analysis and representation of histopathology data. I work within R&amp;D on self-supervised learning to better represent digital pathology images, leveraging state-of-the-art computer vision and ML techniques to fuel all our internal research projects and pathology AI solutions. I am one of the main contributor behind  <a href="https://huggingface.co/owkin/phikon">Phikon</a>, <a href="https://huggingface.co/owkin/phikon-v2">Phikon-v2</a>, <a href="https://huggingface.co/owkin/H0-mini">H0-Mini</a> and other internal models. More specically, I am also involved in the development and continuous improvement of our histology-based, AI-guided <a href="https://www.owkin.com/diagnostics-approach">diagnostics tools</a> such as <a href="https://www.owkin.com/rlapsrisk-bc">RlapsRisk BC</a> (lately <a href="https://www.owkin.com/msintuit-crc">MSIntuit CRC</a>). Also,</p>
-<h3 id="data-scientist-nov-2019-aug-2022---lille-university-hospital--inserm--inria">Data scientist, Nov. 2019, Aug. 2022 - Lille University Hospital | INSERM | INRIA</h3>
-
-<h4 id="data-scientist-endomic-dec-2021---aug-2022">Data scientist @ENDOMIC, Dec. 2021 - Aug. 2022</h4>
-
-<p>Statistical learning and image analysis applied to clinical research as part of the <a href="https://endomic.github.io">ENDOMIC</a> team (INSERM, INRIA, Lille University). Working on</p>
-<ul>
-  <li>Digital histopathology: whole slide image analysis using deep learning techniques applied to esogastric cancers (molecular subtyping, outcome prediction, etc.)</li>
-  <li>Immunofluoresence imaging: weekly supervised learning and cluster analysis applied to IIF images on HEp2-cells for autoimmune diseases (patterns recognition, auto-antibodies classification, etc.)</li>
-</ul>
-
-<h4 id="data-scientist-include-nov-2019---nov-2021">Data scientist @INCLUDE, Nov. 2019 - Nov. 2021</h4>
-<p>Statistical-learning-based clinical research projects as part of the <a href="https://include-project.chru-lille.fr/en/1758-2/">INCLUDE</a> team (INtegration Center of the Lille University hospital for Data Exploration). I provided statistical support for clinical research projects (biostatistics, machine learning), covering data mining and protocol design, implementation, results sharing and feedbacks with clinicians, publication if relevant. Also working on long-term projects:</p>
-<ul>
-  <li>Digital histopathology: whole slide image analysis using deep learning techniques applied to esogastric cancers (molecular subtyping, outcome prediction, etc.)</li>
-  <li>Federated learning: POCs on the applicability of federated learning to medical research in close collaboration with the Inria Magnet team, IT engineers, DPOs, etc. Winner of the 2021 <a href="https://www.cnil.fr/fr/bac-sable-donnees-personnelles-la-cnil-accompagne-12-projets-dans-le-domaine-de-la-sante-numerique">call</a> for proposals <em>Bac-à-sable CNIL</em>.</li>
-</ul>
-
-<h4 id="research-intern-guerbet-jun-2019---nov-2019">Research intern @Guerbet, Jun. 2019 - Nov. 2019</h4>
-<ul>
-  <li><em>GANs</em>: virtual contrast enhancement applied on brain MRIs using deep generative networks.</li>
-  <li><em>3DCNN</em>: gliomas segmentation on Brats data set using 3D convolution networks.</li>
-</ul>
-
-<h4 id="data-scientist-intern-banque-de-france-jun-2018---sep-2018">Data scientist intern @Banque de France, Jun. 2018 - Sep. 2018</h4>
-<ul>
-  <li><em>Credit scoring</em>: statistical modelling and 3 year-prediction of the European Fractional Default Risk.</li>
-  <li><em>Natural Language Processing</em>: analysis of companies’ financial reports to evaluate the semantic risk of credit default.</li>
-</ul>
-
-<h2 id="education">Education</h2>
-
-<ul>
-  <li>
-    <p>MSc in Machine Learning and Computer Vision, 2018-2019 - <a href="https://www.universite-paris-saclay.fr/en/education/master/mathematics-and-applications/m2-mathematics-vision-learning#presentation">ENS Paris-Saclay</a></p>
-  </li>
-  <li>
-    <p>MSc in Statistics and Computer Science, 2017-2019 - <a href="https://www.ensae.fr/en/programs/ingenieur/3a/dssl/">ENSAE Paris</a></p>
-  </li>
-  <li>
-    <p>Engineering school, 2015-2017 - <a href="https://www.centrale-marseille.fr/en">Ecole Centrale de Marseille</a></p>
-  </li>
-</ul>
+<p class="cv-source">
+  Typeset with XeLaTeX — sources in
+  <a href="https://github.com/afiliot/afiliot.github.io/tree/main/_cv">afiliot/afiliot.github.io/_cv</a>.
+</p>
 
         
       </section>
@@ -502,8 +481,13 @@
         
         
 
+  
+
+  
+
 
         
+
 
 
       </footer>
@@ -511,6 +495,8 @@
       
 
       
+
+
     </div>
 
     
@@ -520,6 +506,7 @@
   
 </div>
 
+      
     </div>
 
     
@@ -529,7 +516,10 @@
         <!-- start custom footer snippets -->
 
 <!-- end custom footer snippets -->
-        <div class="page__footer-follow">
+        
+
+
+<div class="page__footer-follow">
   <ul class="social-icons">
     
       <li><strong>Follow:</strong></li>
@@ -538,11 +528,11 @@
     
       
         
-          <li><a href="https://github.com/afiliot/" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://scholar.google.com/citations?user=mo9BAfAAAAAJ&hl=fr&authuser=1" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-google" aria-hidden="true"></i> Google Scholar</a></li>
         
       
         
-          <li><a href="https://scholar.google.com/citations?user=mo9BAfAAAAAJ&hl=fr&authuser=1" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-google" aria-hidden="true"></i> Google Scholar</a></li>
+          <li><a href="https://www.linkedin.com/in/afiliot/" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
         
       
     
@@ -551,12 +541,14 @@
   </ul>
 </div>
 
-<div class="page__footer-copyright">&copy; 2025 Alexandre Filiot. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://afiliot.github.io">Alexandre Filiot</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
 
       </footer>
     </div>
 
     
+
   <script src="/assets/js/main.min.js"></script>
 
 
